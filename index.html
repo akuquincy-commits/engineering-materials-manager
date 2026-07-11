@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Materials Manager</title>
+    <style>
+    *{
+        padding: 0;
+        box-sizing: border-box;
+        margin: 0;
+    }
+    .container{
+        height: 100vh;
+        width: 100%;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #f4f7fa;
+        gap: 20px;
+        font-family: Poppins;
+    }
+    .searchBarArea{
+        width: 75%;
+        height: auto;
+        gap: 20px;
+        text-align: center;
+    }
+    .headText{
+        line-height: 1.25;
+        margin-bottom: 10px;
+    }
+    
+    #searchBar{
+        width: 70%;
+        border: none;
+        border-radius: 2px;
+        padding: 8px;
+        font-size: 18px;
+        text-align: center;
+        box-shadow: 0px 10px 35px rgba(25, 21, 21, 0.68);
+        transition: 0.3s ease;
+    }
+    #searchBar:hover{
+        border: 2px solid rgba(80, 139, 206, 0.929);
+        transform: translateY(-5px);
+    }
+    #searchBar:active{
+        border: 2px solid rgba(6, 115, 240, 0.929);
+        transform: translateY(0);
+    }
+    .hero{
+        display: flex;
+        flex-direction: row;
+        gap: 40px;
+        margin-top: 20px;
+        width: 75%;
+    }
+    .inputArea{
+        background-color: antiquewhite;
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        height: 40vh;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        gap: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        border-radius: 16px;
+    }
+    .inputBox{
+       width: 80%;
+       font-size: 16px;
+       padding: 8px;
+       border: none;
+       border-radius: 2px;
+       background-color: azure;
+    }
+    .inputBox:hover{
+        border: 2px solid rgba(80, 139, 206, 0.929);
+    }
+    .inpBtn{
+        color: black;
+        background-color: orange;
+        padding: 5px 10px;
+        font-size: 16px;
+        border: none;
+        border-radius: 2px;
+    }
+    .inpBtn:hover{
+        background-color: rgb(244, 190, 89);
+      transform: translateY(-2px); 
+    }
+     .inpBtn:active{
+      background-color: rgb(239, 164, 25); 
+      transform: translateY(0px); 
+    }
+    .outputArea{
+        background-color: bisque;
+        width: 60%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 70vh;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        border-radius: 16px;
+    }
+    #displayItems{
+        color: black;
+        width: 70%;
+        height: 100%;
+        overflow-y: scroll;
+        padding: 10px;
+        background-color: antiquewhite;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    .displayItem{
+        padding: 10px;
+        line-height: 1.25;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 10px;
+        border-bottom: 1.25px solid rgb(37, 36, 36);
+       
+    }
+    #displayTotal{
+      width: auto;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+    }
+    #delBtn:hover{
+       background-color: rgb(227, 170, 170);
+       transform: translateY(-2px);
+       transition: .2s;
+    }
+    #editBtn:hover{
+       background-color: rgb(171, 219, 171);
+       transform: translateY(-2px);
+       transition: .2s; 
+    }
+    #delBtn:active{
+       background-color: rgb(249, 30, 30);
+       transform: translateY(0px);
+    }
+    #editBtn:active{
+       background-color: rgb(2, 139, 2);
+       transform: translateY(0px); 
+    }
+    .value{
+        font-size: 16px;
+        font-weight: 400;
+        color: rgba(30, 29, 29, 0.865);
+    }
+    .parameter{
+        font-size: 18px;
+        font-weight: 500;
+        color: rgb(15, 15, 15); 
+    }
+
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+      <div class="searchBarArea">
+        <div class="headText">  
+        <h1>Engineering Materials Manager</h1>
+         <h3>Manage your engineering inventory efficiently</h3>
+        </div>
+      
+        <input type="text" id="searchBar" placeholder="🔍Search Material...">
+      </div>
+      <div class="hero">
+      <div class="inputArea">
+        <h2 id="header">Add Material</h2>
+       <input type="text" id="materialName" placeholder="Name..." class="inputBox">
+       <input type="number" id="materialQuantity" placeholder="Quantity..." class="inputBox">
+       <input type="number" id="materialPrice" placeholder="Price..." class="inputBox">
+       <button id="addBtn" class="inpBtn">+ Add Material</button>
+       <button id="saveBtn" class="inpBtn">Save</button>
+      </div>  
+      <div class="outputArea">
+        <h1>Inventory</h1>
+        <div id="displayItems"></div>
+        <h3>Inventory Total</h3>
+        <div id="displayTotal"></div>
+      </div>
+    </div>
+     
+    </div>
+    <script>
+      const searchBar = document.getElementById("searchBar")
+      const hearder = document.getElementById("hearder")
+      const materialName = document.getElementById("materialName")
+      const materialQuantity = document.getElementById("materialQuantity")
+      const materialPrice = document.getElementById("materialPrice")
+      const addBtn = document.getElementById("addBtn")
+      const saveBtn = document.getElementById("saveBtn")
+      const displayItems = document.getElementById("displayItems")
+      const displayTotal = document.getElementById("displayTotal")
+      const materials = JSON.parse(localStorage.getItem("materials")) || []
+      
+      let editingIndex = 0
+
+      saveBtn.style.display = "none"
+      displayMaterials(materials)
+      totalDis()
+      
+
+      function displayMaterials(someArray){
+        
+        displayItems.innerHTML = "<p> </p>"
+        if(materials.length === 0){
+         displayItems.innerHTML = "<p>Add Items To display</p>" 
+        }else{
+           someArray.forEach((material, index) =>{
+            displayItems.innerHTML += `<div class="displayItem">
+                                       <p><span class="value">Name</span>: <span class="parameter">${material.name}</span></p>
+                                       <p><span class="value">Price</span>: <span class="parameter">${material.price}$</span></p>
+                                       <p><span class="value">Quantity</span>: <span class="parameter">${material.quantity}</span></p>
+                                       <p><span class="value">Value</span>: <span class="parameter">${material.value}$</span></p>
+                                       <button id="delBtn" onclick="Delete(${index})" style="background-color: red; padding: 5px 10px; border: none; border-radius: 5px; margin-top: 5px; color: white">Delete</button>
+                                       <button id="editBtn" onclick="Edit(${index})"  style="background-color: green; padding: 5px 10px; border: none; border-radius: 5px; margin-top: 5px; color: white">Edit</button>
+                                       </div>
+                                       
+                                       `
+        })  
+        }
+       
+       
+      }
+      function totalDis(){
+       const total = materials.reduce((acc, material) => {
+        return acc + material.value
+       }, 0)
+       displayTotal.innerHTML = `<p>${total}$</p>` 
+      }
+      function Delete(index){
+        materials.splice(index, 1)
+
+        localStorage.setItem("materials", JSON.stringify(materials))
+        
+        displayMaterials(materials)
+        totalDis()
+
+      }  
+      function Edit(index){
+
+        addBtn.style.display = "none"
+        saveBtn.style.display = ""
+
+        editingIndex = index
+        materialName.value = materials[editingIndex].name
+        materialQuantity.value = materials[editingIndex].quantity
+        materialPrice.value = materials[editingIndex].price
+
+      }
+      function save(){
+        materials[editingIndex].name = materialName.value
+        materials[editingIndex].quantity = materialQuantity.value
+        materials[editingIndex].price = materialPrice.value
+        
+        localStorage.setItem("materials", JSON.stringify(materials))
+        
+        displayMaterials(materials)
+        totalDis()
+
+        materialName.value = ""
+        materialQuantity.value = ""
+        materialPrice.value = ""
+        
+        addBtn.style.display = ""
+        saveBtn.style.display = "none"
+
+      }
+      function filter(){
+       const filteredItems = materials.filter(material => {
+           return material.name.toLowerCase().includes(searchBar.value.toLowerCase())  
+       })
+       
+        displayMaterials(filteredItems)
+       
+       
+      }
+
+      
+      saveBtn.addEventListener("click", save)
+      searchBar.addEventListener("input", filter)
+      
+
+      addBtn.addEventListener("click", function(){
+        const materialNameValue = materialName.value
+        const materialQuantityValue = Number(materialQuantity.value)
+        const materialPriceValue = Number(materialPrice.value)
+        const value = materialQuantity.value * materialPrice.value
+        
+        if(materialNameValue.trim() === "" || materialQuantityValue <= 0 || materialPriceValue <= 0){
+            alert("Please enter valid values")
+            return
+        }
+
+        materials.push({name:materialNameValue,
+                        quantity:materialQuantityValue,
+                        price:materialPriceValue,
+                        value:value
+                        
+        })
+        
+        localStorage.setItem("materials", JSON.stringify(materials))
+        
+
+        displayMaterials(materials)
+        totalDis()
+        
+        materialName.value = ""
+        materialQuantity.value = ""
+        materialPrice.value = ""
+      })
+    </script>
+</body>
+</html>
