@@ -37,7 +37,7 @@
         border: none;
         border-radius: 2px;
         padding: 8px;
-        font-size: 18px;
+        font-size: 1.2rem;
         text-align: center;
         box-shadow: 0px 10px 35px rgba(25, 21, 21, 0.68);
         transition: 0.3s ease;
@@ -68,11 +68,11 @@
         padding: 20px;
         gap: 10px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        border-radius: 16px;
+        border-radius: 1rem;
     }
     .inputBox{
        width: 80%;
-       font-size: 16px;
+       font-size: 1rem;
        padding: 8px;
        border: none;
        border-radius: 2px;
@@ -85,7 +85,7 @@
         color: black;
         background-color: orange;
         padding: 5px 10px;
-        font-size: 16px;
+        font-size: 1rem;
         border: none;
         border-radius: 2px;
     }
@@ -108,7 +108,7 @@
         flex-direction: column;
         gap: 20px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        border-radius: 16px;
+        border-radius: 1rem;
     }
     #displayItems{
         color: black;
@@ -133,7 +133,7 @@
     #displayTotal{
       width: auto;
       text-align: center;
-      font-size: 30px;
+      font-size: 2rem;
       font-weight: 600;
     }
     #delBtn:hover{
@@ -155,12 +155,12 @@
        transform: translateY(0px); 
     }
     .value{
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: 400;
         color: rgba(30, 29, 29, 0.865);
     }
     .parameter{
-        font-size: 18px;
+        font-size: 1.2rem;
         font-weight: 500;
         color: rgb(15, 15, 15); 
     }
@@ -195,33 +195,44 @@
 </head>
 <body>
 
-    <div class="container">
-      <div class="searchBarArea">
+    <main class="container">
+      <header class="searchBarArea">
         <div class="headText">  
-        <h1>Engineering Materials Manager</h1>
-         <h3>Manage your engineering inventory efficiently</h3>
+            <h1>Engineering Materials Manager</h1>
+            <h3>Manage your engineering inventory efficiently</h3>
         </div>
       
         <input type="text" id="searchBar" placeholder="🔍Search Material...">
-      </div>
-      <div class="hero">
-      <div class="inputArea">
-        <h2 id="header">Add Material</h2>
-       <input type="text" id="materialName" placeholder="Name..." class="inputBox">
-       <input type="number" id="materialQuantity" placeholder="Quantity..." class="inputBox">
-       <input type="number" id="materialPrice" placeholder="Price..." class="inputBox">
-       <button id="addBtn" class="inpBtn">+ Add Material</button>
-       <button id="saveBtn" class="inpBtn">Save</button>
-      </div>  
-      <div class="outputArea">
-        <h1>Inventory</h1>
-        <div id="displayItems"></div>
-        <h3>Inventory Total</h3>
-        <div id="displayTotal"></div>
-      </div>
-    </div>
+      </header>
+
+        <div class="hero">
+            <form class="inputArea">
+                <h2 id="header">Add Material</h2>
+                <input type="text" id="materialName" placeholder="Name..." class="inputBox">
+                <input type="number" id="materialQuantity" placeholder="Quantity..." class="inputBox">
+                <input type="number" id="materialPrice" placeholder="Price..." class="inputBox">
+                <section style="display: flex; gap: 1vw; width: 75%; height: auto; flex-direction: row; justify-content: space-between;"> 
+                    <div><label for="radioKg">kg: </label><input type="radio" value="radioKg" name="unit" id="radioKg"></div>
+                    <div><label for="radioTons">ton: </label><input type="radio" value="radioTons" name="unit" id="radioTons"></div>
+                    <div><label for="radioBag">bag: </label><input type="radio" value="radioBag" name="unit" id="radioBag"></div> 
+                    <div><label for="radioTrucks">trucks: </label><input type="radio" value="radioTrucks" name="unit" id="radioTrucks"></div>
+                </section>
+                <button id="addBtn" class="inpBtn">+ Add Material</button>
+                <button id="saveBtn" class="inpBtn">Save</button>
+            </form>  
+            <section class="outputArea">
+                <h1>Inventory</h1>
+                <div id="displayItems">
+                    <!-- items diplay is added in the js -->
+                </div>
+                <h3>Inventory Total</h3>
+                <div id="displayTotal">
+                    <!-- total will be displayed by the js -->
+                </div>
+            </section>
+        </div>
      
-    </div>
+    </main>
     <script>
       const searchBar = document.getElementById("searchBar")
       const hearder = document.getElementById("hearder")
@@ -233,25 +244,31 @@
       const displayItems = document.getElementById("displayItems")
       const displayTotal = document.getElementById("displayTotal")
       const materials = JSON.parse(localStorage.getItem("materials")) || []
+      const radioKg = document.getElementById("radioKg")
+      const radioTons = document.getElementById("radioTons")
+      const radioBag = document.getElementById("radioBag")
       
       let editingIndex = 0
+      let unit = ""
 
       saveBtn.style.display = "none"
       displayMaterials(materials)
       totalDis()
       
-
+     
+        
+      
       function displayMaterials(someArray){
         
         displayItems.innerHTML = "<p> </p>"
-        if(materials.length === 0){
+        if(someArray.length === 0){
          displayItems.innerHTML = "<p>Add Items To display</p>" 
         }else{
            someArray.forEach((material, index) =>{
             displayItems.innerHTML += `<div class="displayItem">
                                        <p><span class="value">Name</span>: <span class="parameter">${material.name}</span></p>
                                        <p><span class="value">Price</span>: <span class="parameter">${material.price}$</span></p>
-                                       <p><span class="value">Quantity</span>: <span class="parameter">${material.quantity}</span></p>
+                                       <p><span class="value">Quantity</span>: <span class="parameter">${material.quantity} ${material.unit}</span></p>
                                        <p><span class="value">Value</span>: <span class="parameter">${material.value}$</span></p>
                                        <button id="delBtn" onclick="Delete(${index})" style="background-color: red; padding: 5px 10px; border: none; border-radius: 5px; margin-top: 5px; color: white">Delete</button>
                                        <button id="editBtn" onclick="Edit(${index})"  style="background-color: green; padding: 5px 10px; border: none; border-radius: 5px; margin-top: 5px; color: white">Edit</button>
@@ -263,6 +280,7 @@
        
        
       }
+      
       function totalDis(){
        const total = materials.reduce((acc, material) => {
         return acc + material.value
@@ -285,14 +303,29 @@
 
         editingIndex = index
         materialName.value = materials[editingIndex].name
-        materialQuantity.value = materials[editingIndex].quantity
-        materialPrice.value = materials[editingIndex].price
+        materialQuantity.value = Number(materials[editingIndex].quantity)
+        materialPrice.value = Number(materials[editingIndex].price)
 
+
+        totalDis()
+        
+        if(materials[editingIndex].unit === "kg"){
+            radioKg.checked = true
+        }if(materials[editingIndex].unit === "tons"){
+            radioTons.checked = true
+        }if(materials[editingIndex].unit === "bags"){
+            radioBags.checked = true
+        }if(materials[editingIndex].unit === "trucks"){
+            radioTrucks.checked = true
+        }
       }
       function save(){
         materials[editingIndex].name = materialName.value
         materials[editingIndex].quantity = materialQuantity.value
         materials[editingIndex].price = materialPrice.value
+        currentUnit()
+        materials[editingIndex].unit = unit
+       
         
         localStorage.setItem("materials", JSON.stringify(materials))
         
@@ -305,38 +338,66 @@
         
         addBtn.style.display = ""
         saveBtn.style.display = "none"
-
+ 
+         
       }
       function filter(){
        const filteredItems = materials.filter(material => {
            return material.name.toLowerCase().includes(searchBar.value.toLowerCase())  
        })
-       
         displayMaterials(filteredItems)
-       
-       
       }
 
       
       saveBtn.addEventListener("click", save)
       searchBar.addEventListener("input", filter)
-      
+
+       function currentUnit(){
+            if(radioKg.checked){
+                // let currentRadio = radioKg
+                unit = "kg"
+                console.log(unit)
+            }else if(radioTons.checked){
+                // let currentRadio = radioTons
+                unit = "tons"
+                console.log(unit)
+            }else if(radioBag.checked){
+                // let currentRadio = radioBag
+                unit = "bags"
+                console.log(unit)
+            }else if(radioTrucks.checked){
+                // let currentRadio = radioBag
+                unit = "trucks"
+                console.log(unit)
+            }else{
+                window.alert("Please select a unit")
+            }
+        }
 
       addBtn.addEventListener("click", function(){
+
+        currentUnit()
+
         const materialNameValue = materialName.value
         const materialQuantityValue = Number(materialQuantity.value)
         const materialPriceValue = Number(materialPrice.value)
         const value = materialQuantity.value * materialPrice.value
+
+       
+        
         
         if(materialNameValue.trim() === "" || materialQuantityValue <= 0 || materialPriceValue <= 0){
             alert("Please enter valid values")
             return
         }
 
+        
+
         materials.push({name:materialNameValue,
                         quantity:materialQuantityValue,
                         price:materialPriceValue,
-                        value:value
+                        value:value,
+                        unit:unit
                         
         })
         
@@ -349,7 +410,10 @@
         materialName.value = ""
         materialQuantity.value = ""
         materialPrice.value = ""
-      })
+        
+        
+        })
+        
     </script>
 </body>
 </html>
